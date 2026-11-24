@@ -105,3 +105,6 @@ server/wrangler.prod.toml
 .dev.vars*
 !.dev.vars.example
 !.env.example
+
+# Local issue tracker (not committed)
+ISSUES.local.md

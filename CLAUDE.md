@@ -501,7 +501,7 @@ If you encounter unclear code, conflicting instructions, or missing documentatio
 
 ### Issue tracker
 
-Issues live in GitHub Issues for this repo (via the `gh` CLI); external PRs are not a triage surface. See `docs/agents/issue-tracker.md`.
+Issues live in the local, gitignored `ISSUES.local.md` at the repo root (not GitHub Issues, never committed); external PRs are not a triage surface. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
