@@ -283,8 +283,8 @@ npm run typecheck
 
 **Postman tests won't connect?**
 ```bash
-npm run dev:test          # Ensure backend is running on :8787
-curl http://localhost:8787/api/setup/status
+npm run dev:test          # Ensure backend is running on :8790
+curl http://localhost:8790/api/setup/status
 ```
 
 **Time mocking tests fail?**

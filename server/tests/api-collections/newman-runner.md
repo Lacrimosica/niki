@@ -88,7 +88,7 @@ Add to `.github/workflows/test.yml`:
 ## Environment Variables
 
 Shared variables in `env.json`:
-- `baseUrl`: Backend URL (default: http://localhost:8787)
+- `baseUrl`: Backend URL (default: http://localhost:8790)
 - `setupToken`: Captured from /api/setup/token
 - `signupToken`: For subsequent org creation in open mode
 - `orgId`: Captured from setup response
@@ -123,13 +123,13 @@ newman run collection.json \
 
 ## Troubleshooting
 
-**Connection refused on localhost:8787**
+**Connection refused on localhost:8790**
 ```bash
 # Ensure backend is running
 npm run dev:test
 
 # Verify port is open
-curl http://localhost:8787/api/setup/status
+curl http://localhost:8790/api/setup/status
 ```
 
 **Token capture fails**

@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "dev": "wrangler dev src/index.ts --inspector-port 9229",
-    "dev:staging": "wrangler dev src/index.ts --env staging --inspector-port 9229",
-    "dev:production": "wrangler dev src/index.ts --env production --inspector-port 9229",
-    "dev:production:snapshot": "wrangler dev src/index.ts --env production --remote --inspector-port 9229",
+    "dev": "wrangler dev src/index.ts --port 8790 --inspector-port 9229",
+    "dev:staging": "wrangler dev src/index.ts --port 8790 --env staging --inspector-port 9229",
+    "dev:production": "wrangler dev src/index.ts --port 8790 --env production --inspector-port 9229",
+    "dev:production:snapshot": "wrangler dev src/index.ts --port 8790 --env production --remote --inspector-port 9229",
     "deploy:staging": "wrangler deploy src/index.ts --env staging",
     "deploy": "wrangler deploy src/index.ts",
     "deploy:demo": "wrangler deploy src/index.ts --env demo",
@@ -15,9 +15,9 @@
     "db:generate": "cross-env ENVIRONMENT=dev drizzle-kit generate",
     "db:generate:staging": "cross-env ENVIRONMENT=staging drizzle-kit generate",
     "db:generate:prod": "cross-env ENVIRONMENT=production drizzle-kit generate",
-    "db:migrate": "wrangler d1 migrations apply gestionale-ets-db --local",
-    "db:migrate:staging": "wrangler d1 migrations apply gestionale-ets-db-staging --remote --env staging",
-    "db:migrate:production": "wrangler d1 migrations apply gestionale-ets-db --remote --env production",
+    "db:migrate": "wrangler d1 migrations apply niki-db --local",
+    "db:migrate:staging": "wrangler d1 migrations apply niki-db-staging --remote --env staging",
+    "db:migrate:production": "wrangler d1 migrations apply niki-db --remote --env production",
     "db:seed:common": "node scripts/apply-seeds.mjs drizzle/seeds/common",
     "db:seed:dev": "node scripts/apply-seeds.mjs drizzle/seeds/dev",
     "db:reset:local": "node scripts/db-reset-local.mjs",
@@ -31,7 +31,7 @@
     "test:api:open": "DEPLOYMENT_MODE=open npm run dev:test &",
     "test:api:invite_only": "DEPLOYMENT_MODE=invite_only npm run dev:test &",
     "test:api:closed": "DEPLOYMENT_MODE=closed npm run dev:test &",
-    "dev:test": "wrangler dev src/index.ts --config wrangler.test.json"
+    "dev:test": "wrangler dev src/index.ts --port 8790 --config wrangler.test.json"
   },
   "dependencies": {
     "drizzle-orm": "^0.30.0",

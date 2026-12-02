@@ -221,7 +221,7 @@ The product is being renamed incrementally. Done so far:
   fixed intentionally.
 - Docs: this guide, README, CLAUDE.md, DATABASE.md, DEPLOYMENT.md headers
 
-Still named *Gestionale* / *gestionale-ets* (to change in later passes):
+Still named *Gestionale* / *niki* (to change in later passes):
 
 - UI strings: sidebar title (`client/src/components/Sidebar.tsx`), locale placeholders
   in `client/src/locales/`

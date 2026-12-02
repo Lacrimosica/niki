@@ -31,7 +31,7 @@ type Bindings = {
   DEPLOYMENT_MODE?: string;
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
-  GOOGLE_REDIRECT_BASE_URL?: string; // e.g. http://localhost:8787 (must match Google Cloud Console redirect URI)
+  GOOGLE_REDIRECT_BASE_URL?: string; // e.g. http://localhost:8790 (must match Google Cloud Console redirect URI)
   APP_URL?: string;                   // e.g. http://localhost:5173 (frontend origin for post-OAuth redirects)
   AUTH_RATE_LIMITER?: RateLimiter;
   MFA_ENCRYPTION_KEY?: string;  // secret: base64 of 32 random bytes (encrypts TOTP seeds)

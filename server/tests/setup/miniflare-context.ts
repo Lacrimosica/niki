@@ -28,7 +28,7 @@ export async function initializeMiniflare(deploymentMode: 'single_org' | 'open' 
       GOOGLE_CLIENT_SECRET: 'test-client-secret',
       JWT_SECRET: 'test-jwt-secret-min-32-characters-long!!',
       CORS_ORIGIN: 'http://localhost:5173',
-      GOOGLE_REDIRECT_BASE_URL: 'http://localhost:8787',
+      GOOGLE_REDIRECT_BASE_URL: 'http://localhost:8790',
     },
   });
 

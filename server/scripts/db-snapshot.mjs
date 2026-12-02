@@ -10,7 +10,7 @@ import { dirname } from 'path';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-const dbName = 'gestionale-ets-db';
+const dbName = 'niki-db';
 const wranglerStateDir = join(homedir(), '.wrangler', 'state', 'v3', 'd1');
 const snapshotFile = join(__dirname, '..', 'drizzle', 'snapshot', 'schema.sql');
 

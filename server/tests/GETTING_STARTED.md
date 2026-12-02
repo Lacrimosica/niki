@@ -183,8 +183,8 @@ beforeEach(async () => {
 # Ensure backend is running in test mode
 npm run dev:test
 
-# Verify port 8787 is accessible
-curl http://localhost:8787/api/setup/status
+# Verify port 8790 is accessible
+curl http://localhost:8790/api/setup/status
 ```
 
 ---

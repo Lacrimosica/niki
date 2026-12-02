@@ -2,7 +2,7 @@
  * Centralized configuration for the frontend application.
  * Environment variables are accessed through Vite's import.meta.env.
  */
-const fallbackApi = 'http://localhost:8787/api';
+const fallbackApi = 'http://localhost:8790/api';
 
 const envApi = import.meta.env.VITE_API_URL || '';
 

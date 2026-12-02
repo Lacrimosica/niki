@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 > **Niki** is the new name of the project formerly called *Gestionale ETS*. The rename
-> is in progress: repository, package and deployment names still use `gestionale-ets`.
+> is in progress: repository, package and deployment names still use `niki`.
 > See the [brand guide](docs/brand/README.md) for the name, logo and palette.
 
 A full-stack web application for managing volunteer-based organizations and non-profits, designed to track member/volunteer tenure, board governance, assemblies, and compliance documentation in alignment with Italian law (Codice del Terzo Settore, D.Lgs. 117/2017).
@@ -120,7 +120,7 @@ Managing volunteers, membership, board elections, assemblies, and statutory comp
 ## Project Structure
 
 ```
-gestionale-ets/
+niki/
 ├── client/                       # React SPA frontend
 │   ├── src/
 │   │   ├── components/           # Reusable UI components
@@ -178,8 +178,8 @@ gestionale-ets/
 
 1. **Clone and install:**
    ```bash
-   git clone https://github.com/Lacrimosica/gestionale-ets.git
-   cd gestionale-ets
+   git clone https://github.com/Lacrimosica/niki.git
+   cd niki
    npm install                # npm workspaces: installs client and server
    ```
 
@@ -195,7 +195,7 @@ gestionale-ets/
    ```bash
    # Terminal 1: Backend
    cd server
-   npm run dev                # Starts on http://localhost:8787
+   npm run dev                # Starts on http://localhost:8790
 
    # Terminal 2: Frontend
    cd client
@@ -352,7 +352,7 @@ npm run deploy:demo          # API worker (gestionale-server-demo, [env.demo])
 npm run deploy:demo-reset    # nightly reset worker (wrangler.demo-reset.toml)
 npm run demo:seed:generate   # regenerate drizzle/seeds/demo/01_demo_data.sql
 cd ../client
-npm run deploy:demo          # frontend on demo.gestionale-ets.pages.dev
+npm run deploy:demo          # frontend on demo.niki.pages.dev
 ```
 
 ### Staging Environment
@@ -490,7 +490,7 @@ This project is licensed under the MIT License. See [LICENSE](./LICENSE) for det
 
 ## Support & Contact
 
-- **Issues:** [GitHub Issues](https://github.com/Lacrimosica/gestionale-ets/issues)
+- **Issues:** [GitHub Issues](https://github.com/Lacrimosica/niki/issues)
 - **Email:** m.gdrzi77@gmail.com
 - **Docs:** See [DEPLOYMENT.md](./DEPLOYMENT.md), [DATABASE.md](./DATABASE.md), [CLAUDE.md](./CLAUDE.md)
 

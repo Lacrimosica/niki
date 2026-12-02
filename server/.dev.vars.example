@@ -11,7 +11,7 @@ DEPLOYMENT_MODE=open
 
 # ─── APP URLS ─────────────────────────────────────────────────────────────────
 # Backend URL (used by frontend for OAuth redirects)
-GOOGLE_REDIRECT_BASE_URL=http://localhost:8787
+GOOGLE_REDIRECT_BASE_URL=http://localhost:8790
 # Frontend URL (used by backend for post-OAuth redirects)
 APP_URL=http://localhost:5173
 

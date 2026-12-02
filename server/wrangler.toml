@@ -23,7 +23,7 @@ APP_URL = "https://niki.lacrimosica.com"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "gestionale-ets-db"
+database_name = "niki-db"
 database_id = "4df11d70-8eea-4f4f-bca4-63a26c8dfc59"
 migrations_dir = "drizzle/migrations/dev"
 
@@ -57,7 +57,7 @@ DEPLOYMENT_MODE = "single_org"
 
 [[env.production.d1_databases]]
 binding = "DB"
-database_name = "gestionale-ets-db"
+database_name = "niki-db"
 database_id = "4df11d70-8eea-4f4f-bca4-63a26c8dfc59"
 migrations_dir = "drizzle/migrations/prod"
 
@@ -82,7 +82,7 @@ DEPLOYMENT_MODE = "closed" # public demo moving to a separate env; staging close
 
 [[env.staging.d1_databases]]
 binding = "DB"
-database_name = "gestionale-ets-db-staging"
+database_name = "niki-db-staging"
 database_id = "a0aba6f8-f4b9-4260-ae99-c95462590cfc"
 migrations_dir = "drizzle/migrations/staging"
 
@@ -109,7 +109,7 @@ MFA_REQUIRED_ROLES = "" # shared demo login must not be forced into two-step enr
 
 [[env.demo.d1_databases]]
 binding = "DB"
-database_name = "gestionale-ets-db-demo"
+database_name = "niki-db-demo"
 database_id = "c9a6ad93-3f55-473e-a6c7-362f77879d4f"
 migrations_dir = "drizzle/migrations/dev"
 

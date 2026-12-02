@@ -16,14 +16,14 @@
  *
  * Usage (from server/):
  *   # 1. Dry run: report only, nothing written
- *   node scripts/link-legacy-agenda-members.mjs -- gestionale-ets-db --local
- *   node scripts/link-legacy-agenda-members.mjs -- gestionale-ets-db-staging --remote --env staging
+ *   node scripts/link-legacy-agenda-members.mjs -- niki-db --local
+ *   node scripts/link-legacy-agenda-members.mjs -- niki-db-staging --remote --env staging
  *
  *   # 2. Write the SQL file (still changes nothing in the DB)
- *   node scripts/link-legacy-agenda-members.mjs --apply --out legacy-links.sql -- gestionale-ets-db-staging --remote --env staging
+ *   node scripts/link-legacy-agenda-members.mjs --apply --out legacy-links.sql -- niki-db-staging --remote --env staging
  *
  *   # 3. Review legacy-links.sql, then run it yourself with the same target
- *   npx wrangler d1 execute gestionale-ets-db-staging --remote --env staging --file legacy-links.sql
+ *   npx wrangler d1 execute niki-db-staging --remote --env staging --file legacy-links.sql
  *
  * Everything after `--` is passed to `wrangler d1 execute` as the target
  * (database name plus --local / --remote / --env ...). The SQL is guarded, so

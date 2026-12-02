@@ -16,5 +16,5 @@ fallthrough = true
 
 [[d1_databases]]
 binding = "DB"
-database_name = "gestionale-ets-db-demo"
+database_name = "niki-db-demo"
 database_id = "c9a6ad93-3f55-473e-a6c7-362f77879d4f"

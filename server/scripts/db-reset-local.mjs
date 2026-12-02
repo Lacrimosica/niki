@@ -5,7 +5,7 @@ import { rmSync } from 'fs';
 import { homedir } from 'os';
 import { join, resolve } from 'path';
 
-const dbName = 'gestionale-ets-db';
+const dbName = 'niki-db';
 const globalWranglerStateDir = join(homedir(), '.wrangler', 'state', 'v3', 'd1');
 const projectWranglerStateDir = join(resolve('.'), '.wrangler', 'state', 'v3', 'd1');
 

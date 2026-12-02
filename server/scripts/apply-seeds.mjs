@@ -12,7 +12,7 @@ if (!seedDir) {
   process.exit(1);
 }
 
-const dbName = process.env.DB_NAME || 'gestionale-ets-db';
+const dbName = process.env.DB_NAME || 'niki-db';
 const isLocal = !process.env.REMOTE;
 
 const fullPath = resolve(seedDir);

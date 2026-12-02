@@ -10,7 +10,7 @@
 
 ## Custom domains
 
-The Pages project `gestionale-ets` serves these frontend environments:
+The Pages project `niki` serves these frontend environments:
 
 | Environment | URL | Pages deployment |
 |---|---|---|
@@ -19,16 +19,16 @@ The Pages project `gestionale-ets` serves these frontend environments:
 | Demo | `https://niki-demo.lacrimosica.com` | `demo` branch |
 
 The `lacrimosica.com` zone is managed in the same Cloudflare account as Pages.
-In **Workers & Pages → gestionale-ets → Custom domains**, add all three hostnames.
+In **Workers & Pages → niki → Custom domains**, add all three hostnames.
 Cloudflare creates the DNS records; make sure they are **Proxied**. For staging
 and demo, edit the CNAME targets to the Pages branch aliases so each hostname
 serves the intended branch:
 
 | DNS name | CNAME target |
 |---|---|
-| `niki` | `gestionale-ets.pages.dev` |
-| `niki-staging` | `staging.gestionale-ets.pages.dev` |
-| `niki-demo` | `demo.gestionale-ets.pages.dev` |
+| `niki` | `niki.pages.dev` |
+| `niki-staging` | `staging.niki.pages.dev` |
+| `niki-demo` | `demo.niki.pages.dev` |
 
 Add the domain in the Pages dashboard before creating or editing these records.
 Branch aliases require Cloudflare-proxied DNS records.
@@ -343,16 +343,16 @@ The script only reads the database. It never writes to it: `--apply` writes a SQ
 
 ```bash
 # 1. Dry run: prints what would be linked and which names stay as text
-node scripts/link-legacy-agenda-members.mjs -- gestionale-ets-db-staging --remote --env staging
+node scripts/link-legacy-agenda-members.mjs -- niki-db-staging --remote --env staging
 
 # 2. Write the SQL file (still no database changes)
-node scripts/link-legacy-agenda-members.mjs --apply --out legacy-links-staging.sql -- gestionale-ets-db-staging --remote --env staging
+node scripts/link-legacy-agenda-members.mjs --apply --out legacy-links-staging.sql -- niki-db-staging --remote --env staging
 
 # 3. Review the file, then run it
-npx wrangler d1 execute gestionale-ets-db-staging --remote --env staging --file legacy-links-staging.sql
+npx wrangler d1 execute niki-db-staging --remote --env staging --file legacy-links-staging.sql
 ```
 
-For production use `-- gestionale-ets-db --remote --env production`. Every statement is guarded on the item's current `workflow_data`, so re-running the file, or running it after someone edited an item, won't overwrite newer data. Names reported as `ambiguous` or `no_match` can be fixed by picking the people on the assembly page.
+For production use `-- niki-db --remote --env production`. Every statement is guarded on the item's current `workflow_data`, so re-running the file, or running it after someone edited an item, won't overwrite newer data. Names reported as `ambiguous` or `no_match` can be fixed by picking the people on the assembly page.
 - **0067_two_step_sign_in.sql**: `user.email_verified_at`, `user_mfa`, `mfa_recovery_code`, `mfa_challenge`.
 
 > **Check before the first migration after Nov 2026.** `[env.production]` and
@@ -362,7 +362,7 @@ For production use `-- gestionale-ets-db --remote --env production`. Every state
 > pending:
 >
 > ```bash
-> npx wrangler d1 migrations list gestionale-ets-db --remote --env production
+> npx wrangler d1 migrations list niki-db --remote --env production
 > ```
 >
 > Only `0067_two_step_sign_in.sql` should be pending. If older files show up, the

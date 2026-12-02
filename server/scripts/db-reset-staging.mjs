@@ -4,7 +4,7 @@ import { execSync } from 'child_process';
 
 console.log('╭─ Staging Database Reset Script ──────────────╮');
 console.log('│                                               │');
-console.log('│ Database: gestionale-ets-db-staging           │');
+console.log('│ Database: niki-db-staging           │');
 console.log('│ Environment: STAGING (REMOTE)                 │');
 console.log('│                                               │');
 console.log('╰───────────────────────────────────────────────╯\n');
@@ -16,7 +16,7 @@ console.log('Step 1: Fetching table list...');
 let tables = [];
 try {
   const result = execSync(
-    `wrangler d1 execute gestionale-ets-db-staging --remote --env staging --command "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%';"`,
+    `wrangler d1 execute niki-db-staging --remote --env staging --command "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%';"`,
     { encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'] }
   );
 
@@ -61,7 +61,7 @@ if (tables.length > 0) {
       for (const table of remaining) {
         try {
           execSync(
-            `wrangler d1 execute gestionale-ets-db-staging --remote --env staging --command "DROP TABLE IF EXISTS \\"${table}\\";"`,
+            `wrangler d1 execute niki-db-staging --remote --env staging --command "DROP TABLE IF EXISTS \\"${table}\\";"`,
             { stdio: 'pipe', encoding: 'utf-8' }
           );
           process.stdout.write('.');
@@ -101,7 +101,7 @@ if (tables.length > 0) {
 console.log('Step 3: Clearing sqlite_sequence...');
 try {
   execSync(
-    `wrangler d1 execute gestionale-ets-db-staging --remote --env staging --command "DELETE FROM sqlite_sequence;"`,
+    `wrangler d1 execute niki-db-staging --remote --env staging --command "DELETE FROM sqlite_sequence;"`,
     { stdio: 'pipe', encoding: 'utf-8' }
   );
   console.log('✓ Sequence table cleared\n');
@@ -113,7 +113,7 @@ try {
 // Step 4: Apply migrations
 console.log('Step 4: Applying schema migrations...');
 try {
-  execSync('wrangler d1 migrations apply gestionale-ets-db-staging --remote --env staging', {
+  execSync('wrangler d1 migrations apply niki-db-staging --remote --env staging', {
     stdio: 'inherit',
     env: { ...process.env, NODE_ENV: 'staging', ENVIRONMENT: 'staging' }
   });
@@ -128,7 +128,7 @@ console.log('Step 5: Applying common seeds...');
 try {
   execSync('node scripts/apply-seeds.mjs drizzle/seeds/common', {
     stdio: 'inherit',
-    env: { ...process.env, DB_NAME: 'gestionale-ets-db-staging', REMOTE: 'true', ENV: 'staging', NODE_ENV: 'staging', ENVIRONMENT: 'staging' }
+    env: { ...process.env, DB_NAME: 'niki-db-staging', REMOTE: 'true', ENV: 'staging', NODE_ENV: 'staging', ENVIRONMENT: 'staging' }
   });
   console.log('✓ Common seeds applied\n');
 } catch (err) {

@@ -9,7 +9,7 @@ This document provides essential context for Claude and other agents working on 
 **Brand:** product name **Niki**, tagline *Nonprofit Intelligence, Kindly Implemented*.
 Name, logo, palette and voice live in [docs/brand/README.md](docs/brand/README.md) — read it
 before touching user-facing branding. The rename is incremental: code identifiers, package
-names, Cloudflare resources and URLs still say `gestionale` / `gestionale-ets` until migrated.
+names, Cloudflare resources and URLs still say `gestionale` / `niki` until migrated.
 An organization's own branding (Settings → Branding) is separate from the Niki product brand.
 
 Key features:
@@ -348,7 +348,7 @@ cd ../client && npm install
 ```bash
 # Terminal 1: Backend
 cd server
-npm run dev              # Starts on http://localhost:8787
+npm run dev              # Starts on http://localhost:8790
 
 # Terminal 2: Frontend
 cd client
