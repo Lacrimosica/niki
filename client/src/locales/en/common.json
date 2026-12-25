@@ -483,6 +483,33 @@
       "confirmPasswordPlaceholder": "Confirm new password",
       "updatePassword": "Update password"
     },
+    "orgInvites": {
+      "title": "Organization invites",
+      "description": "Invite someone to create their own, separate organization.",
+      "emailLabel": "Administrator email (optional)",
+      "hint": "If set, only this address can use the link. Links work once and expire after 72 hours. Copy the link and send it yourself.",
+      "create": "Create invite",
+      "created": "Invite created. Copy the link and send it.",
+      "loading": "Loading invites...",
+      "empty": "No organization invites yet.",
+      "anyone": "Anyone with the link",
+      "expiresAt": "Expires {{date}}",
+      "expiredAt": "Expired {{date}}",
+      "usedAt": "Used {{date}}",
+      "status": {
+        "pending": "Pending",
+        "used": "Used",
+        "expired": "Expired"
+      },
+      "copy": "Copy link",
+      "copied": "Copied!",
+      "revoke": "Revoke",
+      "revoked": "Invite revoked.",
+      "errorCreating": "Error creating the invite.",
+      "errorRevoking": "Error revoking the invite.",
+      "errorLoading": "Error loading the invites.",
+      "errorCopying": "Could not copy the link."
+    },
     "inviteUser": {
       "title": "Invite User",
       "emailLabel": "Email (Optional)",
@@ -785,6 +812,14 @@
     }
   },
   "setup": {
+    "invite": {
+      "invitedBy": "{{organization}} invited you to create a new organization.",
+      "requiredTitle": "Invite required",
+      "requiredMessage": "New organizations can only be created with an invite link. Ask an administrator of an existing organization for one.",
+      "invalidTitle": "Invite not valid",
+      "invalidMessage": "This link has expired, was already used or was revoked. Ask the person who sent it for a new one.",
+      "backToSignIn": "Go to sign in"
+    },
     "steps": {
       "orgInfo": "Organization Information",
       "authSettings": "Authentication Settings",

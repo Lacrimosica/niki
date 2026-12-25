@@ -307,7 +307,7 @@ describe('Security hardening over HTTP', () => {
       const org = await createTestOrganization();
       const admin = await createTestUser({ email: 'admin@first.test' });
       const orgToken = await sign({ type: 'org_creation', exp: Math.floor(Date.now() / 1000) + 3600 }, JWT_SECRET);
-      await createTestInvite(org.id, admin.id, { token: orgToken, role: 'core_admin' });
+      await createTestInvite(org.id, admin.id, { token: orgToken, role: 'org_creation', email: null });
 
       const first = await attemptSetup(orgToken, 'second-org');
       const again = await attemptSetup(orgToken, 'third-org');
