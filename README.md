@@ -264,7 +264,8 @@ session, never from the URL or request body, and every query is scoped to it.
 | Prefix | Purpose |
 |---|---|
 | `/api/auth` | Password and Google login, invites, Drive authorization |
-| `/api/setup` | First-run setup wizard (`GET /status`, `GET /token`, `POST /`) |
+| `/api/setup` | First-run setup wizard (`GET /status`, `GET /token`, `GET /invites/:token`, `POST /`) |
+| `/api/org-invites` | Issue, list and revoke organization invites (admins, `invite_only` mode) |
 | `/api/people` | People directory, tax-code checks, linked user accounts |
 | `/api/periods` | Volunteer and member periods |
 | `/api/generations` | Board terms and board members |

@@ -13,7 +13,9 @@ import { AddressesSection } from '../components/settings/AddressesSection';
 import { ThemeSection } from '../components/settings/ThemeSection';
 import { ExportSection } from '../components/settings/ExportSection';
 import { ImportSection } from '../components/settings/ImportSection';
+import { OrgInvitesSection } from '../components/settings/OrgInvitesSection';
 import { useAuth } from '../hooks/auth-context';
+import { useSetupStatus } from '../hooks/useSetupStatus';
 import { useBranding } from '../hooks/branding-context';
 import { resetUserPassword, useDocumentSettings, useModalityOptions, type DocumentSettings } from '../hooks/useSettings';
 import { getPermissionsForRole, PERMISSIONS, type Permission } from '../lib/permissions';
@@ -30,6 +32,8 @@ const SettingsPage = () => {
   const { branding, updateBranding } = useBranding();
   const isCoreAdmin = user?.role === 'core_admin';
   const canManageUsers = hasPermission(PERMISSIONS.settingsUsersManage);
+  const { deploymentMode } = useSetupStatus();
+  const canInviteOrgs = deploymentMode === 'invite_only' && canManageUsers && (isCoreAdmin || user?.role === 'admin');
   const canViewUsers = hasPermission(PERMISSIONS.settingsUsersView);
   const canManagePassword = hasPermission(PERMISSIONS.settingsPasswordManage);
   const canResetPasswords = hasPermission(PERMISSIONS.settingsUsersResetPassword);
@@ -39,6 +43,7 @@ const SettingsPage = () => {
     theme: false,
     branding: false,
     users: false,
+    orgInvites: false,
     password: false,
     twoStep: false,
     compliance: false,
@@ -308,6 +313,10 @@ const SettingsPage = () => {
           }}
           onCreateUser={handleCreateUser}
         />
+      )}
+
+      {canInviteOrgs && (
+        <OrgInvitesSection expanded={expandedSections.orgInvites} onToggle={() => toggleSection('orgInvites')} />
       )}
 
       {canManagePassword && (

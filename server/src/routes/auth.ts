@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import { sign, verify } from 'hono/jwt';
 import { drizzle } from 'drizzle-orm/d1';
+import { ORG_CREATION_INVITE_ROLE } from '../lib/org-invites';
 import { user as userSchema, organizationSetting as organizationSettingSchema, organization, organizationUser, invite } from '../db/schema';
 import { and, eq, isNull } from 'drizzle-orm';
 
@@ -195,7 +196,9 @@ authRouter.get('/google/callback', async (c) => {
       try {
         inviteRecord = await db.select().from(invite).where(eq(invite.token, inviteToken)).get();
 
-        if (!inviteRecord) {
+        // An org-creation invite belongs to the inviting org but must never add
+        // its holder to that org, so it is not redeemable here.
+        if (!inviteRecord || inviteRecord.role === ORG_CREATION_INVITE_ROLE) {
           return c.redirect(`${appUrl}/auth/callback?error=${encodeURIComponent('Invite not found')}`);
         }
 

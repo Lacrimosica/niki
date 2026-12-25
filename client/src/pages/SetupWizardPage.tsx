@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { API_BASE_URL } from '../config';
 import { useAuth } from '../hooks/auth-context';
 import { useSetupStatus } from '../hooks/useSetupStatus';
+import { useOrgInviteLookup } from '../hooks/useOrgInvites';
+import { OrgInviteRequired } from '../components/auth/OrgInviteRequired';
 
 // localStorage state schema
 interface WizardState {
@@ -36,6 +38,7 @@ interface SetupPayload {
   adminEmail: string;
   googleToken?: string;
   adminPassword?: string;
+  orgCreationToken?: string;
 }
 
 const STORAGE_KEY = 'setup_wizard_v2';
@@ -63,6 +66,13 @@ export default function SetupWizardPage() {
     adminPassword: '',
     confirmPassword: ''
   });
+
+  // An invite is only needed for the second organization onwards.
+  const inviteToken = searchParams.get('invite');
+  const needsInvite = deploymentMode === 'invite_only' && !needsSetup;
+  const { invite, failed: inviteFailed, loading: inviteLoading } = useOrgInviteLookup(needsInvite ? inviteToken : null);
+  // The server only accepts the invited address, so an email-bound invite wins over typed input.
+  const adminEmail = invite?.email ?? formData.adminEmail;
 
   const [googlePreFill, setGooglePreFill] = useState<{ email: string; googleToken: string } | null>(null);
   const [setupToken, setSetupToken] = useState<string | null>(null);
@@ -169,7 +179,7 @@ export default function SetupWizardPage() {
         slug: formData.slug,
         authDomain: formData.authDomain,
         domainSignupMode: formData.domainSignupMode as 'invite_only' | 'open' | 'disabled',
-        adminEmail: formData.adminEmail
+        adminEmail
         // adminPassword and confirmPassword are never persisted
       },
       googlePreFill,
@@ -177,7 +187,7 @@ export default function SetupWizardPage() {
       setupTokenExp
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }, [currentStep, completedSteps, formData.orgName, formData.shortName, formData.slug, formData.authDomain, formData.domainSignupMode, formData.adminEmail, googlePreFill, setupToken, setupTokenExp]);
+  }, [currentStep, completedSteps, formData.orgName, formData.shortName, formData.slug, formData.authDomain, formData.domainSignupMode, adminEmail, googlePreFill, setupToken, setupTokenExp]);
 
   const ensureSetupToken = async () => {
     const now = Math.floor(Date.now() / 1000);
@@ -236,12 +246,12 @@ export default function SetupWizardPage() {
     }
 
     if (step === 3) {
-      if (!formData.adminEmail.trim()) {
+      if (!adminEmail.trim()) {
         setError(t('setup.errors.emailRequired'));
         return false;
       }
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(formData.adminEmail)) {
+      if (!emailRegex.test(adminEmail)) {
         setError(t('setup.errors.emailInvalid'));
         return false;
       }
@@ -299,8 +309,11 @@ export default function SetupWizardPage() {
         slug: formData.slug,
         authDomain: formData.authDomain || undefined,
         domainSignupMode: formData.domainSignupMode as 'invite_only' | 'open' | 'disabled',
-        adminEmail: formData.adminEmail
+        adminEmail
       };
+      if (needsInvite && inviteToken) {
+        payload.orgCreationToken = inviteToken;
+      }
 
       // Use googleToken if available (from Google pre-fill flow)
       if (googlePreFill?.googleToken) {
@@ -394,7 +407,7 @@ export default function SetupWizardPage() {
   };
 
   // Show loading while checking setup status
-  if (statusLoading) {
+  if (statusLoading || inviteLoading) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-900 flex items-center justify-center p-4">
         <div className="text-neutral-300">{t('setup.loading')}</div>
@@ -439,6 +452,10 @@ export default function SetupWizardPage() {
     );
   }
 
+  if (needsInvite && !invite) {
+    return <OrgInviteRequired invalid={inviteFailed} />;
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-900 flex items-center justify-center p-4 relative">
       <button
@@ -450,6 +467,12 @@ export default function SetupWizardPage() {
       </button>
 
       <div className="w-full max-w-lg bg-neutral-800 rounded-lg shadow-2xl p-8 border border-neutral-700">
+        {invite && (
+          <p className="mb-6 p-3 bg-accent-900/20 border border-accent-600 rounded-lg text-accent-200 text-sm">
+            {t('setup.invite.invitedBy', { organization: invite.invitedBy })}
+          </p>
+        )}
+
         {/* Progress Indicator */}
         <div className="mb-8">
           <div className="flex justify-between mb-2">
@@ -588,12 +611,12 @@ export default function SetupWizardPage() {
               </label>
               <input
                 type="email"
-                value={formData.adminEmail}
+                value={adminEmail}
                 onChange={(e) => handleInputChange('adminEmail', e.target.value)}
-                disabled={!!googlePreFill}
+                disabled={!!googlePreFill || !!invite?.email}
                 placeholder={t('setup.adminAccount.adminEmailPlaceholder')}
                 className={`w-full px-4 py-2 bg-neutral-700 border border-neutral-600 rounded-lg text-fg placeholder-neutral-400 focus:outline-none focus:border-accent-500 focus:ring-1 focus:ring-accent-500 ${
-                  googlePreFill ? 'opacity-75 cursor-not-allowed' : ''
+                  googlePreFill || invite?.email ? 'opacity-75 cursor-not-allowed' : ''
                 }`}
               />
             </div>
@@ -657,7 +680,7 @@ export default function SetupWizardPage() {
 
             <div className="bg-neutral-700/50 p-4 rounded-lg">
               <p className="font-medium text-neutral-100 mb-2">{t('setup.summary.administrator')}</p>
-              <p>{formData.adminEmail}</p>
+              <p>{adminEmail}</p>
             </div>
 
             <p className="text-xs text-neutral-400 italic">{t('setup.summary.editLater')}</p>
@@ -695,17 +718,19 @@ export default function SetupWizardPage() {
           )}
         </div>
 
-        {/* Dev/Testing Section */}
-        <div className="mt-6 pt-6 border-t border-neutral-700">
-          <p className="text-xs text-neutral-500 font-medium mb-3">{t('setup.testing.label')}</p>
-          <button
-            onClick={handleQuickSetup}
-            disabled={loading}
-            className="w-full px-4 py-2 bg-neutral-700 hover:bg-neutral-600 disabled:opacity-50 disabled:cursor-not-allowed text-neutral-300 text-sm rounded-lg transition-colors"
-          >
-            {loading ? t('setup.testing.creating') : t('setup.testing.quickSetup')}
-          </button>
-        </div>
+        {/* Dev/Testing Section. Hidden for invites: it would create a known-password test org. */}
+        {!needsInvite && (
+          <div className="mt-6 pt-6 border-t border-neutral-700">
+            <p className="text-xs text-neutral-500 font-medium mb-3">{t('setup.testing.label')}</p>
+            <button
+              onClick={handleQuickSetup}
+              disabled={loading}
+              className="w-full px-4 py-2 bg-neutral-700 hover:bg-neutral-600 disabled:opacity-50 disabled:cursor-not-allowed text-neutral-300 text-sm rounded-lg transition-colors"
+            >
+              {loading ? t('setup.testing.creating') : t('setup.testing.quickSetup')}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

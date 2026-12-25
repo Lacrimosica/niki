@@ -21,6 +21,7 @@ import documentsRouter from './routes/documents';
 import exportRouter from './routes/export';
 import importRouter from './routes/import';
 import mfaRouter from './routes/mfa';
+import orgInvitesRouter from './routes/org-invites';
 
 type Bindings = {
   DB: D1Database;
@@ -214,5 +215,6 @@ app.route('/api/documents', documentsRouter);
 app.route('/api/export', exportRouter);
 app.route('/api/import', importRouter);
 app.route('/api/mfa', mfaRouter);
+app.route('/api/org-invites', orgInvitesRouter);
 
 export default app;

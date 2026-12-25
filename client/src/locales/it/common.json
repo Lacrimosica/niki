@@ -508,6 +508,33 @@
       "confirmPasswordPlaceholder": "Conferma nuova password",
       "updatePassword": "Aggiorna password"
     },
+    "orgInvites": {
+      "title": "Inviti per organizzazioni",
+      "description": "Invita qualcuno a creare la propria organizzazione, separata dalla tua.",
+      "emailLabel": "Email dell'amministratore (facoltativa)",
+      "hint": "Se indicata, solo questo indirizzo può usare il link. I link valgono una sola volta e scadono dopo 72 ore. Copia il link e invialo tu.",
+      "create": "Crea invito",
+      "created": "Invito creato. Copia il link e invialo.",
+      "loading": "Caricamento inviti...",
+      "empty": "Nessun invito per organizzazioni.",
+      "anyone": "Chiunque abbia il link",
+      "expiresAt": "Scade il {{date}}",
+      "expiredAt": "Scaduto il {{date}}",
+      "usedAt": "Usato il {{date}}",
+      "status": {
+        "pending": "In attesa",
+        "used": "Usato",
+        "expired": "Scaduto"
+      },
+      "copy": "Copia link",
+      "copied": "Copiato!",
+      "revoke": "Revoca",
+      "revoked": "Invito revocato.",
+      "errorCreating": "Errore durante la creazione dell'invito.",
+      "errorRevoking": "Errore durante la revoca dell'invito.",
+      "errorLoading": "Errore durante il caricamento degli inviti.",
+      "errorCopying": "Impossibile copiare il link."
+    },
     "inviteUser": {
       "title": "Invita Utente",
       "emailLabel": "Email (Facoltativo)",
@@ -785,6 +812,14 @@
     }
   },
   "setup": {
+    "invite": {
+      "invitedBy": "{{organization}} ti ha invitato a creare una nuova organizzazione.",
+      "requiredTitle": "Invito necessario",
+      "requiredMessage": "Le nuove organizzazioni si creano solo con un link di invito. Chiedilo a un amministratore di un'organizzazione esistente.",
+      "invalidTitle": "Invito non valido",
+      "invalidMessage": "Questo link è scaduto, è già stato usato o è stato revocato. Chiedine uno nuovo a chi te lo ha inviato.",
+      "backToSignIn": "Vai all'accesso"
+    },
     "steps": {
       "orgInfo": "Informazioni Organizzazione",
       "authSettings": "Impostazioni Autenticazione",

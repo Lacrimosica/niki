@@ -116,14 +116,14 @@ Niki (formerly Gestionale-ETS) supports four deployment modes, controlled by the
 - First user creates the first organization via setup wizard (no token required)
 - Additional organization creation requires a valid invite token (issued by existing org admins)
 - When a user attempts signup without a token, they see an error asking them to request an invite
-- Admin users can issue org-creation invites (see Settings → Org Management)
+- Admin users can issue org-creation invites (Settings → Organization invites). Each link works once, expires after 72 hours, can be tied to one email address, and can be revoked while unused
 - Each organization is fully isolated by `org_id`
 
 **Security:**
 - Rate limiting: max 5 setup attempts per IP per hour
 - CSRF protection: setup endpoint requires a signed session token
-- Org creation tokens are single-use and time-limited (24 hours)
-- Audit log records who issued which invite tokens
+- Org creation tokens are single-use and time-limited (72 hours)
+- Audit log records who issued and revoked which invites (`org_invite_created`, `org_invite_revoked`)
 
 **Database:** Single D1 instance with multiple `organization` rows
 
@@ -268,7 +268,7 @@ No database migration needed — the mode only controls the app's acceptance of 
 - [ ] Verify `CORS_ORIGIN` is set to your production frontend URL
 - [ ] Verify `GOOGLE_REDIRECT_BASE_URL` matches your Workers URL (registered in Google Cloud Console)
 - [ ] Set `JWT_SECRET` on the production worker: `wrangler secret put JWT_SECRET --name gestionale-server`
-- [ ] If using `invite_only` mode, ensure admin users can issue org-creation invites (Settings → Org Management)
+- [ ] If using `invite_only` mode, ensure admin users can issue org-creation invites (Settings → Organization invites)
 - [ ] Test org creation (if applicable):
   - Visit the setup wizard (should pre-fill email if Google OAuth was used)
   - Verify setup token is issued and required on POST

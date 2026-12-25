@@ -4,6 +4,7 @@ import { drizzle } from 'drizzle-orm/d1';
 import { and, eq, count, isNull } from 'drizzle-orm';
 import { hashPassword, verifyPassword } from '../lib/auth';
 import { parseDeploymentMode, canCreateOrg, type DeploymentMode, getOrganizationSettingId } from '../lib/deployment-mode';
+import { isOrgCreationToken, orgInviteStatus } from '../lib/org-invites';
 import { rateLimitByIp, clientIp, type RateLimiter } from '../lib/rate-limit';
 import { organization, organizationUser, user, organizationSetting, invite, auditEvent } from '../db/schema';
 
@@ -68,6 +69,34 @@ setupRouter.get('/token', rateLimitByIp('setup-token'), async (c) => {
   }
 });
 
+// ─── GET /api/setup/invites/:token ────────────────────────────────────────────
+// Let the wizard check an org-creation invite before the visitor fills in the form
+setupRouter.get('/invites/:token', rateLimitByIp('org-invite-lookup'), async (c) => {
+  try {
+    const token = c.req.param('token');
+    if (!await isOrgCreationToken(token, c.env.JWT_SECRET)) {
+      return c.json({ error: 'Invalid or expired invite' }, 400);
+    }
+
+    const db = drizzle(c.env.DB);
+    const record = await db
+      .select({ email: invite.email, usedAt: invite.usedAt, expiresAt: invite.expiresAt, invitedBy: organization.name })
+      .from(invite)
+      .innerJoin(organization, eq(organization.id, invite.orgId))
+      .where(eq(invite.token, token))
+      .get();
+    if (!record) return c.json({ error: 'Invite not found' }, 404);
+    if (orgInviteStatus(record) !== 'pending') {
+      return c.json({ error: 'Invite already used or expired' }, 400);
+    }
+
+    return c.json({ email: record.email, invitedBy: record.invitedBy, expiresAt: record.expiresAt });
+  } catch (error) {
+    console.error('Error looking up org-creation invite:', error);
+    return c.json({ error: 'Server error' }, 500);
+  }
+});
+
 // ─── POST /api/setup ──────────────────────────────────────────────────────────
 // Create an organization and admin user. Guarded by deployment mode and rate limiting.
 setupRouter.post('/', rateLimitByIp('setup'), async (c) => {
@@ -127,15 +156,7 @@ setupRouter.post('/', rateLimitByIp('setup'), async (c) => {
 
     // Only a signed token of type 'org_creation' counts. Member invites live in the
     // same table, so accepting any stored token would let every invitee create orgs.
-    let hasOrgCreationToken = false;
-    if (orgCreationToken) {
-      try {
-        const orgTokenPayload = await verify(orgCreationToken, JWT_SECRET, 'HS256') as { type?: string };
-        hasOrgCreationToken = orgTokenPayload.type === 'org_creation';
-      } catch {
-        hasOrgCreationToken = false;
-      }
-    }
+    const hasOrgCreationToken = !!orgCreationToken && await isOrgCreationToken(orgCreationToken, JWT_SECRET);
     const canCreate = canCreateOrg(deploymentMode, completedOrgCount, hasOrgCreationToken);
 
     if (!canCreate) {
@@ -173,6 +194,9 @@ setupRouter.post('/', rateLimitByIp('setup'), async (c) => {
         return c.json({ error: 'This org-creation token has expired.' }, 403);
       }
 
+      if (inviteRecord.email && inviteRecord.email.toLowerCase() !== adminEmail?.trim().toLowerCase()) {
+        return c.json({ error: 'This invite was issued for a different email address.' }, 403);
+      }
     }
 
     // ─ Validate required fields ─
